@@ -50,7 +50,7 @@
     </dependencies>
 
     <build>
-        <finalName>persons</finalName>
+        <finalName>books-authors</finalName>
 
         <plugins>
             <plugin>

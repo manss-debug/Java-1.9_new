@@ -13,6 +13,7 @@
 <main class="container py-4">
     <div class="page-heading"><div><div class="eyebrow">СПРАВОЧНИК</div><h1>Список авторов</h1></div><a class="btn btn-outline-primary" href="${pageContext.request.contextPath}/">На главную</a></div>
     <c:if test="${not empty error}"><div class="alert alert-danger"><c:out value="${error}"/></div></c:if>
+    <c:if test="${not empty sessionScope.message}"><div class="alert alert-success"><c:out value="${sessionScope.message}"/></div><c:remove var="message" scope="session"/></c:if>
     <div class="row g-4">
         <div class="col-lg-8">
             <div class="panel table-responsive"><table class="table align-middle mb-0">

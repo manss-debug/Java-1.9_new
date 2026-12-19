@@ -3,7 +3,6 @@ package controller;
 import dao.AuthorDbDAO;
 import dao.BookDbDAO;
 import domain.Book;
-import exception.DAOException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -24,7 +23,8 @@ public class BooksServlet extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         try {
             String action = request.getParameter("action");
@@ -41,32 +41,62 @@ public class BooksServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         try {
             String action = request.getParameter("action");
+
             if ("delete".equals(action)) {
-                bookDAO.delete(Long.parseLong(request.getParameter("id")));
+                Long id = Long.parseLong(request.getParameter("id"));
+                bookDAO.delete(id);
             } else {
+                String title = value(request, "title");
+                String binding = value(request, "binding");
+                String publisher = value(request, "publisher");
+                String genre = value(request, "genre");
+                String yearText = value(request, "publicationYear");
+                String authorText = value(request, "authorId");
+
+                if (title.isEmpty()) throw new IllegalArgumentException("Введите название книги");
+                if (yearText.isEmpty()) throw new IllegalArgumentException("Введите год издания");
+                if (authorText.isEmpty()) throw new IllegalArgumentException("Выберите автора");
+
+                int year = Integer.parseInt(yearText);
+                if (year < 1 || year > 2100) throw new IllegalArgumentException("Год издания должен быть от 1 до 2100");
+                Long authorId = Long.parseLong(authorText);
+                if (authorDAO.findById(authorId) == null) throw new IllegalArgumentException("Выбранный автор не найден");
+
                 Book book = new Book();
-                book.setTitle(request.getParameter("title").trim());
-                book.setBinding(request.getParameter("binding"));
-                book.setPublisher(request.getParameter("publisher"));
-                book.setPublicationYear(Integer.parseInt(request.getParameter("publicationYear")));
-                book.setGenre(request.getParameter("genre"));
-                book.setAuthorId(Long.parseLong(request.getParameter("authorId")));
-                if (book.getTitle().isEmpty()) throw new IllegalArgumentException("Введите название книги");
+                book.setTitle(title);
+                book.setBinding(binding);
+                book.setPublisher(publisher);
+                book.setPublicationYear(year);
+                book.setGenre(genre);
+                book.setAuthorId(authorId);
+
                 if ("update".equals(action)) {
                     book.setId(Long.parseLong(request.getParameter("id")));
                     bookDAO.update(book);
+                    request.getSession().setAttribute("message", "Данные книги обновлены");
                 } else {
-                    bookDAO.insert(book);
+                    Long id = bookDAO.insert(book);
+                    request.getSession().setAttribute("message", "Книга добавлена. Код записи: " + id);
                 }
             }
+            if ("delete".equals(action)) request.getSession().setAttribute("message", "Книга удалена");
             response.sendRedirect(request.getContextPath() + "/book");
+        } catch (NumberFormatException e) {
+            request.setAttribute("error", "Проверьте числовые поля формы");
+            doGet(request, response);
         } catch (Exception e) {
-            request.setAttribute("error", e.getMessage());
+            request.setAttribute("error", e.getMessage() == null ? "Не удалось сохранить книгу" : e.getMessage());
             doGet(request, response);
         }
+    }
+
+    private String value(HttpServletRequest request, String name) {
+        String result = request.getParameter(name);
+        return result == null ? "" : result.trim();
     }
 }

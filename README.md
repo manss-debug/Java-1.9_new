@@ -1,32 +1,66 @@
-# Лабораторный проект — Электронный каталог книг и авторов
+# Лабораторная работа 1.14 — Электронный каталог книг и авторов
 
-Учебное веб-приложение на Java EE (Jakarta), JSP, Servlets, JDBC и PostgreSQL.
+Учебное веб-приложение на Java 17, Jakarta Servlet, JSP, JSTL, JDBC и PostgreSQL. Проект продолжает предыдущие лабораторные работы и реализует добавление новых записей в базу данных.
 
-## Возможности
-- Просмотр, добавление, редактирование и удаление книг.
-- Просмотр, добавление, редактирование и удаление авторов.
-- Связь книги с автором.
-- Хранение данных в PostgreSQL через DAO.
+## Реализовано по лабораторной 1.14
+
+- Добавление книги через форму на странице «Книги».
+- Добавление автора через форму на странице «Авторы».
+- Обработка отправки форм методами `doPost()` в `BooksServlet` и `AuthorsServlet`.
+- Вставка записей через `BookDbDAO.insert()` и `AuthorDbDAO.insert()` с получением сгенерированного PostgreSQL идентификатора.
+- После добавления выполняется перенаправление на страницу со свежим списком.
+- Для книги автор выбирается из списка, загружаемого из таблицы `authors`.
+- Добавлена проверка обязательных полей и числовых значений.
+- Сохранены просмотр, редактирование и удаление записей из предыдущих работ.
 
 ## Структура базы данных
-Приложение использует таблицы `authors` и `books`.
 
-`authors`: `id`, `fullname`, `phone`, `email`, `rating`.
+База данных должна содержать таблицы:
 
-`books`: `id`, `title`, `binding`, `publisher`, `publication_year`, `genre`, `author_id`.
+- `authors`: `id`, `fullname`, `phone`, `email`, `rating`.
+- `books`: `id`, `title`, `binding`, `publisher`, `publication_year`, `genre`, `author_id`.
 
-## Настройка подключения
-Измени параметры в `src/main/resources/config/config.properties` под свою базу PostgreSQL:
+Поле `books.author_id` должно ссылаться на `authors.id`. Первичные ключи `id` должны генерироваться PostgreSQL автоматически.
 
-- `db.url` — JDBC URL;
+## Настройка
+
+Открой `src/main/resources/config/config.properties` и укажи параметры своей базы PostgreSQL:
+
+- `db.url` — адрес базы данных;
 - `db.login` — пользователь;
 - `db.password` — пароль.
 
-## Запуск
-1. Установи JDK 17 или новее и Apache Tomcat 10.1.
-2. Убедись, что в PostgreSQL созданы таблицы `authors` и `books`.
-3. Выполни `mvn clean package`.
-4. Скопируй `target/persons.war` в папку `webapps` Tomcat 10.1.
-5. Запусти Tomcat и открой `http://localhost:8080/persons/`.
+## Первоначальный запуск в PowerShell
 
-Если к автору привязаны книги, сначала переназначь или удали эти книги, затем удаляй автора.
+Открой терминал в папке проекта, где находится `pom.xml`, затем выполни:
+
+```powershell
+mvn clean package
+```
+
+После успешной сборки появится `target/books-authors.war`. Скопируй его в `webapps` Tomcat 10.1 и запусти сервер:
+
+```powershell
+Copy-Item ".\target\books-authors.war" "C:\Program Files\Apache Software Foundation\Tomcat 10.1\webapps\"
+$env:CATALINA_HOME = "C:\Program Files\Apache Software Foundation\Tomcat 10.1"
+& "$env:CATALINA_HOME\bin\startup.bat"
+```
+
+Открой `http://localhost:8080/books-authors/`.
+
+Если Tomcat уже запущен, сначала останови его через `shutdown.bat`, затем замени WAR-файл и запусти сервер снова.
+
+## Git для лабораторной 1.14
+
+По методичке разработка выполняется в ветке `dev6`, созданной от `master`. Перед созданием ветки убедись, что изменения предыдущих работ сохранены в `master`:
+
+```powershell
+git switch master
+git pull origin master
+git switch -c dev6
+git add -A
+git commit -m "Complete lab 1.14: create books and authors"
+git push -u origin dev6
+```
+
+После проверки преподавателем ветку `dev6` следует слить с `master`.
