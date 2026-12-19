@@ -22,18 +22,3 @@ main { flex:1; }
 .site-footer { margin-top:auto; background:#e5eaf0; color:#526274; }
 .footer-inner { min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:15px; font-size:13px; }
 @media(max-width:576px){.header-inner{padding-top:16px;padding-bottom:16px}.header-caption{display:none}.brand{font-size:20px}.function-card{padding:20px;gap:14px}.function-icon{width:52px;height:52px;flex-basis:52px}.footer-inner{padding-top:16px;padding-bottom:16px;flex-direction:column;align-items:flex-start}}
-.brand-icon { width:58px; height:58px; display:grid; place-items:center; background:#fff; border-radius:15px; font-size:30px; }
-.main-nav { display:flex; gap:24px; }
-.main-nav a { color:#fff; text-decoration:none; font-weight:600; }
-.main-nav a:hover { text-decoration:underline; }
-.page-heading { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:24px; }
-.page-heading h1 { margin:8px 0 0; font-size:32px; font-weight:750; }
-.panel { background:#fff; border:1px solid #e4ebf2; border-radius:15px; padding:22px; box-shadow:0 8px 26px rgba(25,55,85,.05); }
-.form-panel h2 { font-size:21px; margin:0 0 18px; }
-.form-panel label { display:block; margin:12px 0 6px; font-size:14px; font-weight:600; }
-.form-panel .form-control,.form-panel .form-select { border-radius:8px; padding:10px 12px; }
-.table thead th { background:#edf3fa; color:#34495e; font-size:13px; white-space:nowrap; }
-.table td { font-size:14px; }
-.actions { display:flex; align-items:center; gap:6px; }
-.actions form { margin:0; }
-@media(max-width:767px){.page-heading{align-items:flex-start;flex-direction:column}.main-nav{gap:12px}.header-inner{flex-wrap:wrap}}
