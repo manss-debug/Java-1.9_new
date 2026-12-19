@@ -13,14 +13,15 @@
 <main class="container py-4">
     <div class="page-heading"><div><div class="eyebrow">СПРАВОЧНИК</div><h1>Список авторов</h1></div><a class="btn btn-outline-primary" href="${pageContext.request.contextPath}/">На главную</a></div>
     <c:if test="${not empty error}"><div class="alert alert-danger"><c:out value="${error}"/></div></c:if>
+    <c:if test="${not empty sessionScope.message}"><div class="alert alert-success"><c:out value="${sessionScope.message}"/></div><c:remove var="message" scope="session"/></c:if>
     <div class="row g-4">
         <div class="col-lg-8">
             <div class="panel table-responsive"><table class="table align-middle mb-0">
                 <thead><tr><th>ФИО</th><th>Телефон</th><th>E-mail</th><th>Рейтинг</th><th>Действия</th></tr></thead>
                 <tbody><c:forEach var="author" items="${authors}"><tr>
                     <td><strong><c:out value="${author.fullname}"/></strong></td><td><c:out value="${author.phone}"/></td><td><c:out value="${author.email}"/></td><td><c:out value="${author.rating}"/></td>
-                    <td class="actions"><a class="btn btn-sm btn-outline-primary" href="${pageContext.request.contextPath}/author?action=edit&id=${author.id}">✏️</a>
-                        <form method="post" action="${pageContext.request.contextPath}/author" onsubmit="return confirm('Удалить автора?')"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${author.id}"><button class="btn btn-sm btn-outline-danger" type="submit">🗑️</button></form></td>
+                    <td class="actions"><a class="btn btn-sm btn-outline-primary" href="${pageContext.request.contextPath}/editauthor?id=${author.id}">✏️</a>
+                        <a class="btn btn-sm btn-outline-danger" href="${pageContext.request.contextPath}/deleteauthor?id=${author.id}" onclick="return confirm('Удалить автора с кодом ${author.id}?')">🗑️</a></td>
                 </tr></c:forEach><c:if test="${empty authors}"><tr><td colspan="5" class="text-center text-secondary py-4">Авторов пока нет</td></tr></c:if></tbody>
             </table></div>
         </div>

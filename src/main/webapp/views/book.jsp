@@ -13,6 +13,7 @@
 <main class="container py-4">
     <div class="page-heading"><div><div class="eyebrow">КАТАЛОГ</div><h1>Список книг</h1></div><a class="btn btn-outline-primary" href="${pageContext.request.contextPath}/">На главную</a></div>
     <c:if test="${not empty error}"><div class="alert alert-danger"><c:out value="${error}"/></div></c:if>
+    <c:if test="${not empty sessionScope.message}"><div class="alert alert-success"><c:out value="${sessionScope.message}"/></div><c:remove var="message" scope="session"/></c:if>
     <div class="row g-4">
         <div class="col-lg-8">
             <div class="panel table-responsive">
@@ -25,11 +26,8 @@
                             <td><c:out value="${book.publisher}"/></td><td><c:out value="${book.publicationYear}"/></td>
                             <td><c:out value="${book.genre}"/></td><td><c:out value="${book.author.fullname}"/></td>
                             <td class="actions">
-                                <a class="btn btn-sm btn-outline-primary" href="${pageContext.request.contextPath}/book?action=edit&id=${book.id}">✏️</a>
-                                <form method="post" action="${pageContext.request.contextPath}/book" onsubmit="return confirm('Удалить книгу?')">
-                                    <input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${book.id}">
-                                    <button class="btn btn-sm btn-outline-danger" type="submit">🗑️</button>
-                                </form>
+                                <a class="btn btn-sm btn-outline-primary" href="${pageContext.request.contextPath}/editbook?id=${book.id}">✏️</a>
+                                <a class="btn btn-sm btn-outline-danger" href="${pageContext.request.contextPath}/deletebook?id=${book.id}" onclick="return confirm('Удалить книгу с кодом ${book.id}?')">🗑️</a>
                             </td>
                         </tr>
                     </c:forEach>
